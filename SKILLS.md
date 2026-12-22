@@ -10,6 +10,12 @@ Skill divise per utilizzo, ognuna con il comando e una descrizione breve. Vengon
 - `esterna`: di altri autori, non installata. Chiedi conferma prima. Nel cloud l'utente la aggiunge da [Plugins](https://claude.ai/customize/plugins), «Add marketplace», con il nome scritto nei requisiti; sul computer servono `/plugin marketplace add NOME` e poi `/plugin install PLUGIN`.
 - `servizio`: sito o programma che non è una skill. Se c'è un comando lo usa Claude; altrimenti Claude prepara il testo e il resto lo fa l'utente.
 
+**Prima di usare un connettore che può scrivere** (Buffer, Gmail, Google Calendar, Meta Ads)
+- L'utente apre il connettore da [Connectors](https://claude.ai/customize/connectors), scheda «Permissions», e mette su «Always ask» ogni strumento che pubblica, invia, modifica o cancella. Se quella voce non c'è, «Blocked».
+- «Needs approval» non basta: in modalità Auto Claude può procedere senza chiedere.
+- In Google Calendar il freno serve anche per creare e cambiare eventi: gli invitati possono ricevere un'email.
+- Nelle sessioni di Claude Code non è confermato che questi freni valgano. Lì usa i connettori per leggere e chiedi sempre un sì prima di scrivere.
+
 ## Video
 
 | Comando | Bio | Quando usarla | Origine | Requisiti |
@@ -74,16 +80,16 @@ Skill divise per utilizzo, ognuna con il comando e una descrizione breve. Vengon
 
 | Comando | Bio | Quando usarla | Origine | Requisiti |
 |---|---|---|---|---|
-| Connettore Buffer | Programma e pubblica post, Reel, TikTok e Short e legge i risultati. | Mandare online un contenuto già approvato | account | Gratis 3 canali e 10 post in coda per canale. Instagram professionale. Salva sempre come bozza e programma solo dopo il sì. Su claude.ai metti `create_post`, `edit_post` e `delete_post` su «Needs approval» |
+| Connettore Buffer | Programma e pubblica post, Reel, TikTok e Short e legge i risultati. | Mandare online un contenuto già approvato | account | Gratis 3 canali e 10 post in coda per canale. Instagram professionale. Salva sempre come bozza e programma solo dopo il sì. Prima metti il freno, descritto in alto, a `create_post`, `edit_post` e `delete_post` |
 | `/short-video-distribution` | Controlla un video verticale finito e scrive testi diversi per Reel, TikTok e Short. | Lo stesso video su più social | esterna | Un solo file: [leggilo e seguilo](https://raw.githubusercontent.com/affaan-m/ECC/40de59afeb0e345d880c9847ee7e4abaf77a918e/skills/short-video-distribution/SKILL.md), è la versione controllata. Su Instagram massimo 5 hashtag |
-| [Attività pianificata](https://claude.ai/code/routines) | Di notte legge i numeri, cerca idee con le fonti e prepara bozze da approvare la mattina. | Avere sempre idee pronte | account | Buffer collegato, repository privato con tono e calendario. Solo bozze, mai pubblicazione. Prova una notte e guarda quanto consuma |
+| [Attività pianificata di claude.ai](https://claude.ai/scheduled-task) | Di notte legge i numeri, cerca idee con le fonti e prepara testi da approvare la mattina. | Avere sempre idee pronte | account | Piano Claude a pagamento, modalità «Manual», Buffer in sola lettura. Evita quella di Claude Code: parte in automatico e può usare anche gli strumenti che scrivono. Lanciala prima una volta a mano e guarda quanto consuma |
 
 ## Inserzioni
 
 | Comando | Bio | Quando usarla | Origine | Requisiti |
 |---|---|---|---|---|
 | `/small-business:ad-manager` | Legge i risultati delle inserzioni, spiega i numeri, propone modifiche e tre testi alternativi. | Prima scelta per capire se le inserzioni rendono | account | File CSV esportato dalla piattaforma. Può anche applicare modifiche: chiedi conferma |
-| Connettore Meta Ads | Legge spesa e risultati di Facebook e Instagram senza esportare file. È quello ufficiale di Meta. | Inserzioni attive su Meta | account | Connettore personalizzato `https://mcp.facebook.com/ads`. Prima blocca tutti gli strumenti che creano, modificano o cancellano |
+| Connettore Meta Ads | Legge spesa e risultati di Facebook e Instagram senza esportare file. È quello ufficiale di Meta. | Inserzioni attive su Meta | account | Connettore personalizzato `https://mcp.facebook.com/ads`. Prima metti su «Blocked» tutti gli strumenti che creano, modificano o cancellano |
 | `/paid-ads:ads` | Controlla inserzioni su Google, Meta e altre 10 piattaforme: sprechi, margini, testi, concorrenti. | Quando `/small-business:ad-manager` non basta | esterna | Marketplace `AgriciDaniel/claude-ads`, plugin `paid-ads@ai-marketing-hub-claude-ads`. File CSV. In inglese, porta 34 skill: accendila solo quando serve |
 
 ## Idee e clienti
@@ -121,7 +127,7 @@ Per vedere il risultato basta chiedere «apri il sito, fai le schermate su compu
 | `/ponytail:ponytail` | Fa scrivere a Claude meno codice, riusando quello che c'è. | Quando Claude fa più del richiesto | esterna | Marketplace `DietrichGebert/ponytail`, plugin `ponytail@ponytail`. Tienila spenta con `PONYTAIL_DEFAULT_MODE=off` e chiamala quando serve. Rileggi che cosa ha saltato |
 | `/code-review` | Cerca errori nelle ultime modifiche al codice. | Prima di unire una modifica | inclusa in Claude Code | Nessuno |
 | `/egm:egm-review-loop` | Fa leggere un piano a revisori che non hanno seguito la chat, finché non trovano più problemi. | Prima di costruire pagamenti, accessi, dati dei clienti | esterna | Marketplace `google/elephant-goldfish-model`, plugin `egm@egm`. La avvia solo l'utente. Consuma molto |
-| `/arena-skill:arena --quick` | Fa gareggiare 16 copie di Claude sullo stesso compito. | Un testo o un errore che vale soldi, quando `/tre-versioni` non è bastata | esterna | Marketplace `Jakeschincariol/arena-skill`, plugin `arena-skill@arena-skill`. Mai senza `--quick`: partono 595 sotto-agenti |
+| `/arena-skill:arena --quick` | Fa gareggiare 16 copie di Claude sullo stesso compito. | Un testo o un errore che vale soldi, quando `/tre-versioni` non è bastata | esterna | Marketplace `Jakeschincariol/arena-skill`, plugin `arena-skill@arena-skill`. Prima prova con `--agents 4`, che avvia 19 sotto-agenti; con `--quick` sono 91, senza opzioni 595 |
 
 ## Sicurezza e lancio
 
@@ -138,8 +144,8 @@ Per vedere il risultato basta chiedere «apri il sito, fai le schermate su compu
 | Comando | Bio | Quando usarla | Origine | Requisiti |
 |---|---|---|---|---|
 | `/passaggio-di-consegne` | Scrive o legge il riassunto per continuare un lavoro in una sessione nuova. | Prima di chiudere, o quando la chat è lunga e Claude si confonde | repo | Nessuno |
-| `/anthropic-skills:morning` | Prepara il resoconto del mattino: impegni, email importanti, cose da fare. | A mano o ogni mattina, con un'attività pianificata | account | Gmail e Google Calendar collegati, con invio, risposta e inoltro su «Blocked» |
-| `/small-business:inbox-manager` | Mette in ordine la posta e scrive le bozze di risposta. | Posta arretrata, email dei clienti | account | Gmail collegato, invio bloccato: le bozze le manda l'utente |
+| `/anthropic-skills:morning` | Prepara il resoconto del mattino: impegni, email importanti, cose da fare. | A mano, o ogni mattina con un'[attività pianificata di claude.ai](https://claude.ai/scheduled-task) | account | Gmail e Google Calendar in sola lettura: su «Blocked» tutto ciò che invia, risponde, inoltra, cestina o cambia eventi. Per l'attività scegli «Manual» e lanciala prima una volta a mano |
+| `/small-business:inbox-manager` | Mette in ordine la posta e scrive le bozze di risposta. | Posta arretrata, email dei clienti | account | Gmail collegato, con il freno all'invio: le bozze le manda l'utente. Meglio su claude.ai, perché in Claude Code Claude vede anche gli strumenti per inviare |
 | `/anthropic-skills:skill-creator` | Crea, corregge e prova una skill nuova. | Un lavoro che si ripete sempre uguale | account | Nessuno |
 
 ## Skill ricavate dai video

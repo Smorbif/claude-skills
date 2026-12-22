@@ -9,7 +9,7 @@ Un solo tentativo dà quasi sempre la frase più prevedibile. Tre strade davvero
 
 ## 1. Che cosa serve sapere
 
-Chi legge, che cosa deve fare dopo aver letto, limiti di lunghezza e tono, fatti veri da usare. Ricavali dalla richiesta e dal progetto (tono di voce, post già scritti). Se manca chi legge o lo scopo e non si capisce, chiedilo prima di scrivere, in un solo messaggio.
+Chi legge, che cosa deve fare dopo aver letto, limiti di lunghezza e tono, fatti veri da usare. Ricavali dalla richiesta e dal progetto. Due testi dell'utente che hanno funzionato valgono più di una descrizione del tono: cercali nel progetto; se non ci sono, scrivi lo stesso e chiedili in fondo alla consegna. Se manca chi legge o lo scopo e non si capisce, chiedilo prima di scrivere, in un solo messaggio.
 
 ## 2. Tre strade diverse
 
@@ -34,4 +34,4 @@ Se il testo costa soldi (un'inserzione, la pagina di vendita) e puoi avviare un 
 
 I voti servono a scegliere, non vanno mostrati se non li chiede. Il giudice resta un modello: per Reel e inserzioni decidono i numeri veri.
 
-Per un post completo usa `/marketing:draft-content`; per varianti di un'inserzione già attiva `/small-business:ad-manager`.
+Per un post completo usa `/marketing:draft-content`; per pulsanti e messaggi dentro un'app `/design:ux-copy`; per varianti di un'inserzione già attiva `/small-business:ad-manager`.
