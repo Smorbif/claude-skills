@@ -3,6 +3,7 @@
 Repository pubblico: non inserire mai password, token o dati personali.
 
 - `SKILLS.md`: catalogo diviso per utilizzo. Ogni voce ha comando, bio, quando usarla, origine e requisiti.
+- `VIDEO.md`: elenco di tutti i video ricevuti e di che cosa fanno. Non se ne esclude nessuno, anche se non parla di skill.
 - `ISTRUZIONI.md`: regole d'uso che `install.sh` copia in `~/.claude/CLAUDE.md`. Valgono anche qui, con due differenze: al passo 1 leggi solo `SKILLS.md`, senza eseguire `install.sh`; al passo 6 lavora direttamente in questa cartella, se non è `~/.claude-skills`.
 - `skills/<nome>/SKILL.md`: skill installabili, una cartella per skill, senza sottocartelle per categoria.
 
