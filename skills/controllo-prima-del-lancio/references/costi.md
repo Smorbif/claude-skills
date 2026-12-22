@@ -12,7 +12,7 @@ La domanda da farsi per ogni servizio: se stanotte il traffico si moltiplica per
 | Fornitore | Piano gratuito | Piano a pagamento | Che cosa resta fuori dal tetto |
 |---|---|---|---|
 | Vercel | Si ferma, non fattura | Settings → Billing → Spend Management, con «Pause production deployments» acceso. Controlla ogni pochi minuti. Per ripartire si riattiva ogni progetto a mano | Anteprime già create, AI Gateway (ha budget suoi), spazio occupato, posti utente, v0, servizi del Marketplace |
-| Supabase | Limita o mette in pausa, non fattura | Piano Pro: Billing → Cost Control, Spend Cap acceso di serie; controlla che nessuno l'abbia spento | Potenza di calcolo, verifica in due passaggi via telefono, ripristino a un momento preciso (PITR), rami, repliche, dominio personalizzato, IPv4 |
+| Supabase | Limita o mette in pausa, non fattura | Piano Pro: Billing → Cost Control, Spend Cap acceso di serie; controlla che nessuno l'abbia spento | Potenza di calcolo, verifica in due passaggi via telefono, ripristino a un momento preciso (PITR), rami, repliche, dominio personalizzato, IPv4, disco più veloce, esportazione dei registri |
 | Netlify | Finiti i crediti si fermano tutti i siti dell'account | Billing → «auto recharge» spento | Sui vecchi piani Starter e Pro la banda extra si paga senza un tetto |
 | Expo | Non fattura extra | Solo avvisi all'80% e al 100% | Nella documentazione non è stato trovato un tetto |
 | Firebase e Google Cloud | Il piano Spark si spegne | I budget normali avvisano e basta. Dal 13/10/2026 esistono tetti che fermano, ma solo per alcuni servizi e con minuti di ritardo | Firestore e tutto ciò che non è nell'elenco ufficiale |
@@ -23,23 +23,23 @@ La domanda da farsi per ogni servizio: se stanotte il traffico si moltiplica per
 - **Altri fornitori** (email, SMS, mappe, voci, video): cerca «spend limit» o «hard limit» nella documentazione ufficiale. Se non lo trovi, scrivi «non verificato» e proponi un piano a credito prepagato con la ricarica automatica spenta, se esiste.
 - **Fonte**: https://vercel.com/docs/spend-management, https://supabase.com/docs/guides/platform/cost-control, https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/how-credits-work/, https://docs.expo.dev/billing/plans/, https://firebase.google.com/docs/projects/billing/spend-caps, https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps, https://developers.openai.com/api/docs/guides/spend-limits, https://platform.claude.com/docs/en/api/rate-limits
 
-## C2. Funzioni AI usate senza misura [blocca se aperte a chi non ha un account]
+## C2. Funzioni AI usate senza misura [blocca se può usarle senza limite chi non ha un account o se ne crea uno gratis]
 - **Deve essere vero**: il server controlla un massimo al giorno per utente prima di chiamare il modello, e limita lunghezza della richiesta e della risposta.
-- **Verifica**: trova ogni chiamata al modello e risali all'ingresso: chi può farla partire? Quante volte? Cerca `max_tokens` o simili. Guarda se in caso di errore il codice riprova senza fermarsi.
+- **Verifica**: trova ogni chiamata al modello e risali all'ingresso: chi può farla partire? Quante volte? Cerca `max_tokens` o simili. Guarda se in caso di errore il codice riprova senza fermarsi. Se la funzione è venduta con un abbonamento, il server deve controllare anche quello.
 - **Salta se**: nessuna chiamata AI.
 - **Errore tipico**: il limite è nella pagina, non sul server. Il tetto di Vercel non ferma AI Gateway.
 - **Fonte**: https://vercel.com/docs/ai-gateway/observability-and-spend/budgets
 
 ## C3. Funzioni che si richiamano da sole [blocca se il giro può non finire]
 - **Deve essere vero**: ogni funzione automatica ha un punto di arresto: numero massimo di passaggi, di righe lette e di copie in funzione.
-- **Verifica**: cerca funzioni che scrivono nella stessa tabella che le fa partire, che chiamano il proprio indirizzo, letture del database senza limite, tentativi ripetuti senza un massimo, `useEffect` che richiama l'API a ogni aggiornamento, attività programmate troppo frequenti. Su Cloud Run guarda `maxInstances`: di serie arriva a 100.
+- **Verifica**: cerca funzioni che scrivono nella stessa tabella che le fa partire, che chiamano il proprio indirizzo, letture del database senza limite, tentativi ripetuti senza un massimo, `useEffect` che richiama l'API a ogni aggiornamento, attività programmate troppo frequenti. Leggi la condizione di arresto immaginando che ogni passaggio fallisca: se le stesse righe restano da fare, il giro non finisce. Serve un massimo di giri che non dipenda dal risultato. Su Cloud Run guarda `maxInstances`: di serie arriva a 100.
 - **Falso allarme**: Vercel e Supabase hanno un freno contro le funzioni che si richiamano. Riduce il rischio, non corregge l'errore.
 - **Fonte**: https://supabase.com/docs/guides/functions/recursive-functions
 
 ## C4. Immagini, video e traffico
 - **Deve essere vero**: niente video o audio pesanti serviti direttamente dal sito; le immagini sono ridotte; si ottimizzano solo quelle dei propri indirizzi.
 - **Verifica**: `find public -type f -size +1M`. In `next.config` guarda `remotePatterns`: un valore che accetta qualunque sito permette ad altri di usare la tua quota. Vercel include 5.000 trasformazioni al mese sul piano gratuito, poi le immagini nuove danno errore.
-- **Fonte**: https://vercel.com/docs/image-optimization/managing-image-optimization-costs
+- **Fonte**: https://vercel.com/docs/image-optimization/managing-image-optimization-costs e, per il numero, https://vercel.com/docs/image-optimization/limits-and-pricing
 
 ## C5. SMS ed email fatti partire da robot [blocca se gli SMS sono attivi e senza limiti]
 - **Deve essere vero**: la richiesta di codici e di recupero password ha un limite e un controllo anti-robot. Gli SMS sono spenti se non servono.

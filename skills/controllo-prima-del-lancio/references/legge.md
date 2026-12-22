@@ -12,21 +12,21 @@ Indice: L1 chi sei, L2 privacy, L3 cookie e tracciamento, L4 caratteri da altri 
 
 ### L1. Chi gestisce il sito [blocca se è un'attività]
 - **Che cosa serve**: nome o ragione sociale, sede, email, iscrizione al registro imprese se c'è, partita IVA. La partita IVA va nella home page. Srl e Spa aggiungono capitale versato ed eventuale socio unico.
-- **Verifica**: guarda il piè di pagina e la home vera, non solo la pagina dei contatti.
+- **Verifica**: guarda il piè di pagina e la home vera, non solo la pagina dei contatti. Controlla che non siano dati di esempio: numeri in fila, telefoni di zeri, indirizzi `.example`. La partita IVA ha una cifra di controllo; nel dubbio chiedi, non dichiararla falsa.
 - **Salta se**: è un sito personale che non fa attività economica. Pubblicità e link con commissione possono cambiare le cose: chiedi al commercialista.
 - **Errore tipico**: solo un modulo di contatto, senza un nome.
 - **Fonte**: d.lgs. 70/2003 art. 7, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-04-09;70~art7; DPR 633/1972 art. 35, sostituito dal 1/1/2027 dall'art. 68 del nuovo Testo unico IVA con la stessa regola; Codice civile art. 2250.
 
-### L2. Informativa sulla privacy [blocca]
+### L2. Informativa sulla privacy [blocca se manca o descrive un altro servizio]
 - **Che cosa serve**: prima o mentre si danno i dati, la persona legge chi li usa e come contattarlo, per quale motivo e con quale base di legge, a quali aziende vanno, se escono dall'Unione europea, per quanto restano, quali diritti ha.
-- **Verifica**: fai l'elenco dei dati raccolti davvero (moduli, tabelle, registrazioni, statistiche) e dei fornitori (`package.json`, nomi delle variabili d'ambiente, indirizzi chiamati). Confrontalo con il testo. Ogni fornitore usato e non nominato è una mancanza; ogni cosa promessa e non fatta pure. Il link deve esserci nel piè di pagina, accanto ai moduli e nell'app.
+- **Verifica**: fai l'elenco dei dati raccolti davvero (moduli, tabelle, registrazioni, statistiche) e dei fornitori (`package.json`, nomi delle variabili d'ambiente, indirizzi chiamati). Confrontalo con il testo. Ogni fornitore usato e non nominato è una mancanza; ogni cosa promessa e non fatta pure. In un testo per il resto corretto vanno in «presto», da correggere possibilmente prima di pubblicare. Il link deve esserci nel piè di pagina, accanto ai moduli e nell'app.
 - **Salta se**: non si tratta nessun dato personale. È raro: bastano un account, un modulo o gli indirizzi IP nei registri.
 - **Errore tipico**: testo copiato da un altro sito, che nomina servizi mai usati.
 - **Fonte**: GDPR artt. 12 e 13.
 
 ### L3. Cookie, statistiche e registrazione delle visite [blocca se parte un tracciamento senza consenso]
 - **Che cosa serve**: prima del sì non parte niente che non sia tecnico. Accettare, continuare senza (anche con la X) e scegliere hanno la stessa evidenza. Si può cambiare idea dal piè di pagina.
-- **Verifica**: cerca Google Analytics, Meta Pixel, TikTok, Hotjar, Clarity e simili, e guarda se partono solo dopo il consenso. Per chi registra le visite: `grep -rniE "session_recording|sessionreplay|replayIntegration|hotjar|clarity\.ms|logrocket|fullstory" . $ESCLUDI`. Se hai un browser, apri il sito in finestra pulita e guarda cookie e richieste prima e dopo il rifiuto.
+- **Verifica**: `grep -rniE "googletagmanager|google-analytics|gtag\(|fbevents|fbq\(|analytics\.tiktok|@next/third-parties" . $ESCLUDI`, poi guarda se partono solo dopo il consenso. Un nome che compare solo nella Content-Security-Policy non prova che lo strumento parta: cerca dove viene caricato. Per chi registra le visite: `grep -rniE "session_recording|sessionreplay|replayIntegration|hotjar|clarity\.ms|logrocket|fullstory" . $ESCLUDI`. Se hai un browser, apri il sito in finestra pulita e guarda cookie e richieste prima e dopo il rifiuto.
 - **Non serve il banner se**: ci sono solo strumenti tecnici, per esempio la sessione di accesso; basta scriverlo nell'informativa. Le statistiche contano come tecniche solo se riguardano un solo sito, danno dati aggregati e mascherano l'IP.
 - **Registrazione delle visite**: solo dopo il consenso, con campi, testi e chat oscurati e video tenuti poco. Le linee guida francesi dell'ottobre 2026 lo chiedono; in Italia non sono vincolanti, ma sono un buon modello. Vale anche nelle app.
 - **Errore tipico**: il banner c'è, ma gli strumenti partono prima della scelta. Conta il blocco, non la finestra. Dopo un rifiuto non si richiede per almeno 6 mesi.
@@ -48,7 +48,7 @@ Indice: L1 chi sei, L2 privacy, L3 cookie e tracciamento, L4 caratteri da altri 
 
 ### L6. Email, SMS e messaggi promozionali [blocca se partono senza consenso]
 - **Che cosa serve**: un consenso dato prima, con una casella a parte, vuota e facoltativa. Si conservano data e testo accettato. In ogni messaggio: chi scrive e un modo facile e gratuito per dire basta, che ferma davvero gli invii.
-- **Verifica**: registrati in prova senza spuntare la casella: deve funzionare. Nel database cerca consenso, data, versione del testo e revoca. Nel codice guarda se l'invio esclude chi ha detto no.
+- **Verifica**: registrati in prova senza spuntare la casella: deve funzionare. Nel database cerca consenso, data, versione del testo e revoca. Nel codice guarda se l'invio esclude chi ha detto no. Se la newsletter parte dal pannello di un fornitore, cerca che cosa aggiorna quell'elenco quando una persona revoca il consenso o cancella l'account; se non c'è niente, chiedi come viene preparato.
 - **Unica eccezione**: email ai propri clienti su prodotti simili, se sono stati avvisati e possono rifiutare. Vale solo per l'email: per SMS e WhatsApp serve sempre il consenso.
 - **Salta se**: si mandano solo messaggi di servizio, come conferme d'ordine e codici. Se contengono promozioni, la regola torna a valere.
 - **Errore tipico**: scrivere a indirizzi trovati online. Serve il consenso anche per `info@azienda` e per la PEC, e averli letti in pubblico non vale come consenso.
@@ -77,7 +77,8 @@ Indice: L1 chi sei, L2 privacy, L3 cookie e tracciamento, L4 caratteri da altri 
 - **Pulsante finale**: «ordine con obbligo di pagare» o altre parole che dicano senza dubbi che si paga; «Conferma» da solo non lo dice. Se il pulsante non lo dice, il cliente non è vincolato.
 - **Recesso**: 14 giorni. Se non lo si comunica, il termine si allunga di 12 mesi. Dal 19/6/2026 serve anche una funzione online ben visibile, «recedere dal contratto qui», poi un secondo comando «conferma recesso» e una ricevuta con contenuto, data e ora.
 - **Contenuti digitali**: il recesso si perde solo se la fornitura è iniziata, il cliente ha dato il consenso espresso, ha riconosciuto di perderlo e ha ricevuto la conferma.
-- **Verifica**: fai il percorso d'acquisto in modalità di prova e confronta ogni schermata con questo elenco e con i termini. Prezzi e rinnovi scritti devono coincidere con il codice.
+- **Dopo l'ordine**: una conferma con tutte le condizioni in un formato che il cliente conserva, come un'email completa o un allegato (art. 51, comma 7).
+- **Verifica**: fai il percorso d'acquisto in modalità di prova e confronta ogni schermata con questo elenco e con i termini. Se si paga su una pagina esterna, come quella di Stripe, il pulsante finale è lì: se non puoi vederla è «non verificato». Prezzi e rinnovi scritti devono coincidere con il codice.
 - **Salta se**: vendi solo ad aziende, o non vendi. Gli acquisti dentro gli store seguono anche le loro regole.
 - **Da togliere**: il link alla piattaforma europea per le controversie (ODR), chiusa dal 20/7/2025.
 - **Fonte**: Codice del consumo artt. 49, 51, 52, 53, 54-bis, 59, 65-ter; d.lgs. 70/2003 art. 12.
@@ -86,10 +87,10 @@ Indice: L1 chi sei, L2 privacy, L3 cookie e tracciamento, L4 caratteri da altri 
 - **Che cosa serve**: prezzo, durata e rinnovo accanto al pulsante. Se c'è una prova gratuita, si dice subito e chiaramente che poi si paga: altrimenti il cliente ha un nuovo diritto di recesso. Per i contratti a tempo con rinnovo automatico, un avviso scritto 30 giorni prima della scadenza con la data entro cui disdire.
 - **Se manca l'avviso**: il cliente può uscire quando vuole senza spese fino alla scadenza successiva, e si rischia anche una multa.
 - **Verifica**: cerca `subscription`, `trial`, `renew` e l'invio automatico dell'avviso. Prova a disdire: deve essere facile da trovare.
-- **Non chiaro**: per gli abbonamenti mensili e per quelli venduti da App Store e Google Play non è stato trovato un chiarimento ufficiale. Segnala il dubbio e proponi un avvocato.
+- **Abbonamenti mensili**: guarda come li descrivono i termini. A tempo indeterminato, con disdetta libera: l'art. 65-bis, alla lettera, non si applica. A tempo determinato con rinnovo automatico: serve l'avviso. Se i termini non lo dicono, o se si vende da App Store e Google Play, segnala il dubbio: non è stato trovato un chiarimento ufficiale.
 - **Fonte**: Codice del consumo artt. 51 e 65-bis; Corte UE C-565/22, http://publications.europa.eu/resource/celex/62022CJ0565.
 
-### L11. Frasi, numeri e marchi veri
+### L11. Frasi, numeri e marchi veri [blocca se una scadenza, una scorta, una recensione o una certificazione è falsa]
 - **Che cosa serve**: conti alla rovescia che finiscono davvero, scorte vere, recensioni di clienti reali, loghi di clienti con il loro permesso, certificazioni possedute.
 - **Verifica**: cerca `countdown`, `timer`, «ultimi pezzi», «ISO», «SOC 2», «certificato», «conforme al GDPR», e i loghi in home. Una scadenza ricalcolata a ogni visita è falsa. Le certificazioni di Vercel o Supabase sono loro, non dell'app. Elimina recensioni e numeri di esempio rimasti dal modello.
 - **Ambiente**: dal 27/9/2026 sono vietate le etichette di sostenibilità senza un sistema di certificazione.

@@ -2,7 +2,7 @@
 
 Verificati alla fonte il 22/12/2026. Versioni, piani e percorsi nei pannelli cambiano: riapri la pagina indicata prima di usarli.
 
-I comandi si lanciano dalla cartella del progetto. Dove c'è `$ESCLUDI` metti prima, nello stesso comando:
+I comandi si lanciano dalla cartella del progetto e sono per bash: su un Mac, dove di serie c'è zsh, eseguili dentro `bash -c '…'` o scrivi le esclusioni per esteso. Dove c'è `$ESCLUDI` metti prima, nello stesso comando:
 
 ```
 ESCLUDI='--exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.next --exclude-dir=dist --exclude-dir=build'
@@ -24,9 +24,9 @@ Indice: S1 accesso, S2 dati altrui, S3 amministratore, S4 database, S5 chiavi, S
 
 ### S2. Ognuno vede solo le sue cose [blocca]
 - **Deve essere vero**: quando arriva l'identificativo di un ordine, documento o messaggio, il server controlla che sia di quell'utente. Al browser arrivano solo i campi che servono.
-- **Verifica**: cerca le letture e modifiche che usano un `id` ricevuto da fuori e guarda se il filtro comprende anche l'utente, oppure se ci pensa la regola del database (S4). Guarda se una riga intera del database passa a un componente del browser e se pagine personali finiscono in una cache condivisa.
+- **Verifica**: guarda prima con quale chiave parte la richiesta. Con `service_role`, `sb_secret_` o Prisma con un utente proprietario le regole del database non contano: il filtro sull'utente deve stare nel codice. Cerca chi crea quel client e controlla ogni punto in cui viene usato. Poi cerca le letture e modifiche che usano un `id` ricevuto da fuori e guarda se il filtro comprende anche l'utente o, per le altre chiavi, se ci pensa la regola del database (S4). Guarda se una riga intera del database passa a un componente del browser e se pagine personali finiscono in una cache condivisa.
 - **Salta se**: tutti i dati sono pubblici.
-- **Errore tipico**: basta essere collegati e cambiare un numero nell'indirizzo per vedere l'ordine di un altro.
+- **Errore tipico**: basta essere collegati e cambiare un numero nell'indirizzo per vedere l'ordine di un altro. Un codice casuale (UUID) non si indovina, ma non è una protezione: può uscire da un link condiviso o da un'altra API. Resta un problema: scrivi come lo si può ottenere.
 - **Fonte**: https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
 
 ### S3. Area di amministrazione [blocca]
@@ -61,7 +61,7 @@ from pg_policies where schemaname in ('public','storage') order by 1, 2;
 ```
 
 - **Come leggerle**: tabella con protezione spenta e almeno un permesso = aperta. Protezione accesa: conta la regola. `true` in `qual` apre a tutti; `auth.uid() is not null` o simili aprono a chiunque si registri. Per le viste guarda chi ha il permesso e se usano `security_invoker`: senza, possono mostrare dati che la tabella nasconde.
-- **Verifica 3**: Supabase → Advisors → Security Advisor. Guarda tutti gli avvisi ERROR e WARN. Non segnala le regole di sola lettura aperte a tutti (`using (true)`), quindi un Advisor pulito non basta: serve la seconda richiesta qui sopra.
+- **Verifica 3**: Supabase → Advisors → Security Advisor. Guarda tutti gli avvisi ERROR e WARN. Non segnala le regole di sola lettura aperte a tutti (`using (true)`), quindi un Advisor pulito non basta: serve la seconda richiesta qui sopra. Lo dice il codice del controllo `rls_policy_always_true` in https://github.com/supabase/splinter; l'esempio nella documentazione può far pensare il contrario.
 - **Falso allarme**: `true` va bene per dati pubblici, come un catalogo. Chiedi conferma al proprietario. Protezione accesa senza regole vuol dire che nessuno legge da fuori: è chiusa, non aperta. Se la Data API è spenta, contano S1 e S2. Se sono esposti altri schemi, ripeti le richieste per quelli.
 - **Con Firebase**: cerca `if true` in `firestore.rules` e `storage.rules`.
 - **Fonte**: https://supabase.com/docs/guides/database/postgres/row-level-security e https://supabase.com/docs/guides/observability/advisors
@@ -75,6 +75,8 @@ Prepara il modello, che riconosce le chiavi di Supabase, Stripe, OpenAI, Anthrop
 CHIAVI='sb_secret_[A-Za-z0-9_-]{10,}|[sr]k_(live|test)_[A-Za-z0-9]{10,}|whsec_[A-Za-z0-9+/]{10,}|sk-(ant|proj|svcacct|admin|or-v1)-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}|AIza[A-Za-z0-9_-]{35}|gsk_[A-Za-z0-9]{30,}|re_[A-Za-z0-9]{6,}_[A-Za-z0-9]{16,}|SG\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[A-Z0-9]{16}|postgres(ql)?://[^:/ ]+:[^@/ ]+@|c2VydmljZV9yb2xl|NlcnZpY2Vfcm9sZ|zZXJ2aWNlX3JvbG|BEGIN [A-Z ]*PRIVATE KEY'
 ```
 
+**Prima, nei file del progetto**: `grep -rlE -e "$CHIAVI" . $ESCLUDI --exclude='.env*'` mostra solo i nomi dei file. Aprili per capire se il valore è vero o di esempio. Poi cerca i valori di riserva, come `process.env.CHIAVE ?? 'sk_live_…'`: `grep -rlE "process\.env\.[A-Z0-9_]+!? *(\?\?|\|\|) *[\"'][^\"']{12,}" . $ESCLUDI`. Se è una chiave vera è esposta; se è finta va tolta comunque, in «presto», perché nasconde una configurazione mancante.
+
 **a) Nel sito o nell'app**
 - **Deve essere vero**: le chiavi segrete stanno solo sul server.
 - **Verifica**: `grep -rlE -e "$CHIAVI" CARTELLA` sulla cartella pubblicata davvero: `.next/static`, `dist`, `build` o `.output/public`. Se manca, serve una build: prima leggi lo script `build`, perché può contenere migrazioni o pubblicazioni, e in quel caso chiedi. In alternativa usa la ricerca sul sito online, in fondo. Poi guarda i nomi: `grep -rhoE '(NEXT_PUBLIC|VITE|EXPO_PUBLIC)_[A-Z0-9_]+' . $ESCLUDI | sort -u`. Quelli con SECRET, SERVICE, TOKEN o API_KEY vanno aperti uno per uno.
@@ -83,7 +85,7 @@ CHIAVI='sb_secret_[A-Za-z0-9_-]{10,}|[sr]k_(live|test)_[A-Za-z0-9]{10,}|whsec_[A
 
 **b) Nella storia di Git**
 - **Deve essere vero**: nessun segreto è mai entrato in un commit, nemmeno in file poi cancellati.
-- **Verifica**: prima `git rev-parse --is-shallow-repository`. Se risponde `true` la copia è parziale, come di solito nelle sessioni cloud, e la ricerca non vale: `git fetch --unshallow origin '+refs/heads/*:refs/remotes/origin/*'`. Se risponde `false`, scarica comunque tutti i rami con lo stesso comando senza `--unshallow`. Poi:
+- **Verifica**: se non c'è una cartella Git, l'esito è «non verificato». Altrimenti prima `git rev-parse --is-shallow-repository`. Se risponde `true` la copia è parziale, come di solito nelle sessioni cloud, e la ricerca non vale: `git fetch --unshallow origin '+refs/heads/*:refs/remotes/origin/*'`. Se risponde `false`, scarica comunque tutti i rami con lo stesso comando senza `--unshallow`. Poi:
 
 ```
 git log --all --format='%h %ad' --date=short --name-only -G"$CHIAVI"
@@ -94,7 +96,7 @@ git log --all --diff-filter=A --name-only --format='%h' -- '.env*' '**/.env*'
 
 **c) Se una chiave è esposta**
 Va sostituita, non solo nascosta: chi l'ha copiata la usa ancora. Ordine: togli la causa, crea la chiave nuova, aggiorna il server, spegni la vecchia, controlla che non funzioni più. Tieni nota di fornitore, data e stato, mai del valore.
-Con le vecchie chiavi Supabase: spegnere `service_role` spegne anche `anon`, quindi prima passa sito e app alle chiavi nuove; poi va revocato anche il vecchio segreto JWT, altrimenti la chiave uscita può essere ancora accettata. Le app già installate con la chiave vecchia smettono di funzionare finché non si aggiornano.
+Con le vecchie chiavi Supabase: spegnere `service_role` spegne anche `anon`, quindi prima passa sito e app alle chiavi nuove; poi va revocato anche il vecchio segreto JWT, altrimenti la chiave uscita può essere ancora accettata. Le app già installate con la chiave vecchia smettono di funzionare finché non si aggiornano. Supabase dice che ritira le chiavi `anon` e `service_role` a inizio 2027: se il progetto le usa ancora, segnala il passaggio alle nuove in «presto».
 
 - **Fonte**: https://supabase.com/docs/guides/getting-started/api-keys, https://supabase.com/docs/guides/security/rotate-leaked-api-keys e https://docs.expo.dev/guides/environment-variables/
 
@@ -117,7 +119,7 @@ Con le vecchie chiavi Supabase: spegnere `service_role` spegne anche `anon`, qui
 ### S8. Testi scritti dagli utenti o dall'AI [blocca se il testo è visto da altri]
 - **Deve essere vero**: sono mostrati come testo. Se serve la formattazione, il codice HTML viene ripulito con una libreria come DOMPurify.
 - **Verifica**: cerca `dangerouslySetInnerHTML|innerHTML|document\.write|v-html` e risali a chi ha scritto quel contenuto. Guarda anche i componenti che trasformano Markdown in HTML e le WebView.
-- **Falso allarme**: contenuto scritto solo dal proprietario nel codice.
+- **Falso allarme**: contenuto scritto solo dal proprietario nel codice, come i dati strutturati JSON-LD con il carattere `<` neutralizzato.
 - **Fonte**: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
 
 ### S9. File caricati [blocca se documenti personali sono pubblici]
@@ -129,7 +131,7 @@ Con le vecchie chiavi Supabase: spegnere `service_role` spegne anche `anon`, qui
 
 ### S10. Password, sessioni e recupero accesso [blocca se le password sono in chiaro]
 - **Deve essere vero**: le password le gestisce un servizio come Supabase Auth, oppure sono salvate con Argon2id o bcrypt. Il link di recupero vale una volta sola, al massimo un'ora, e il messaggio è uguale anche se l'email non esiste.
-- **Verifica**: cerca colonne `password` nelle migrazioni e `md5|sha1|sha256|createHash` vicino alle password. In Supabase guarda lunghezza minima, scadenza dei link email (3600 secondi o meno) e indirizzi di ritorno, scritti per esteso. Cerca token propri salvati in `localStorage` o, nelle app, in `AsyncStorage`: lì va usato SecureStore.
+- **Verifica**: cerca `resetPasswordForEmail` o la pagina di recupero: se si entra con la password e manca, va in «presto», perché chi la perde resta fuori e non può disdire né cancellarsi. Poi cerca colonne `password` nelle migrazioni e `md5|sha1|sha256|createHash` vicino alle password. In Supabase guarda lunghezza minima, scadenza dei link email (3600 secondi o meno) e indirizzi di ritorno, scritti per esteso. Cerca token propri salvati in `localStorage` o, nelle app, in `AsyncStorage`: lì va usato SecureStore.
 - **Salta se**: nessun account.
 - **Falso allarme**: Supabase tiene di serie la sessione nel browser e usa cookie leggibili dal codice della pagina. È una scelta nota: spiegala, non segnarla come errore. Rende però più importanti S8 e S14.
 - **Fonte**: https://supabase.com/docs/guides/security/production-checklist e https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
@@ -153,7 +155,7 @@ Con le vecchie chiavi Supabase: spegnere `service_role` spegne anche `anon`, qui
 ### S13. Richieste che partono da altri siti
 - **Deve essere vero**: aprire un link non cambia né cancella niente. Le API che usano i cookie accettano richieste solo dai propri siti.
 - **Verifica**: cerca funzioni `GET` che scrivono o cancellano. Cerca `Access-Control-Allow-Origin`: è un problema se ripete qualunque sito insieme a `Allow-Credentials: true`.
-- **Falso allarme**: `*` va bene per dati pubblici o per funzioni che chiedono un token. Le Server Action di Next.js controllano già l'origine, i Route Handler no. Gli avvisi di pagamento sono protetti dalla firma.
+- **Falso allarme**: `*` va bene per dati pubblici o per funzioni che chiedono un token. Le Server Action di Next.js controllano già l'origine, i Route Handler no. Gli avvisi di pagamento sono protetti dalla firma. I lavori programmati di Vercel usano `GET`: vanno bene se controllano un segreto prima di fare qualunque cosa e rifiutano quando il segreto manca.
 - **Fonte**: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
 
 ### S14. HTTPS e intestazioni
@@ -179,18 +181,18 @@ Con le vecchie chiavi Supabase: spegnere `service_role` spegne anche `anon`, qui
 
 ### S17. Versioni con falle note [blocca se la falla è grave e tocca il tuo caso]
 **Next.js e pacchetti**
-- **Verifica**: `npm ls next react`, poi confronta con l'ultimo avviso di sicurezza su https://nextjs.org/blog e con https://nextjs.org/support-policy. Al 22/12/2026 servono almeno 16.5.2 o 15.5.31; la 14 e le precedenti non ricevono più correzioni, la 15 le riceve fino al 31/1/2027.
-- Poi `npm audit --omit=dev`, che manda al registro npm l'elenco dei pacchetti. Zero falle non basta: per Next.js 16.5.1 rispondeva «0» con cinque falle gravi già pubblicate.
+- **Verifica**: `npm ls next react --package-lock-only`, poi confronta con l'ultimo avviso di sicurezza su https://nextjs.org/blog e con https://nextjs.org/support-policy. Al 22/12/2026 servono almeno 16.5.2 o 15.5.31; la 14 e le precedenti non ricevono più correzioni, la 15 le riceve fino al 31/1/2027.
+- Se `npm ls` risponde «(empty)» e in `package.json` il pacchetto c'è, il controllo non è riuscito.
+- Poi `npm audit --omit=dev --package-lock-only`, che manda al registro npm l'elenco dei pacchetti. Zero falle non basta: per Next.js 16.5.1 rispondeva «0» con cinque falle gravi già pubblicate.
 - Il lockfile deve essere in Git. Per i pacchetti che non riconosci guarda su npmjs.com nome esatto, autore e data: l'AI a volte inventa nomi, e qualcuno può registrarli con codice dannoso.
 - Non usare `npm audit fix --force`: può cambiare versione principale e rompere l'app.
 
 **Node.js sul server**
 - **Salta se**: sito statico, app sul telefono, funzioni Supabase, app ospitata da Lovable. Lì restano da guardare solo build e automatismi.
-- **Verifica**: leggi la versione dove gira davvero. Server: `node --version`. Container acceso: `docker exec CONTENITORE node --version` (`docker run` controlla l'immagine, non quello acceso). Vercel: `engines.node` in `package.json` o Settings, data dell'ultima pubblicazione e, se serve certezza, `process.version` letto dentro una funzione.
-- Confronta ogni volta con https://nodejs.org/dist/index.json (ultima versione della linea), https://raw.githubusercontent.com/nodejs/Release/main/schedule.json (fine del supporto) e https://nodejs.org/en/blog/vulnerability (avvisi). Al 22/12/2026: 22.24.0, 24.24.0 e 26.15.1; la 18 e la 20 sono fuori supporto e hanno falle che resteranno aperte.
+- **Verifica**: leggi la versione dove gira davvero. Server: `node --version`. Vercel: `engines.node` in `package.json` o Settings, e la data dell'ultima pubblicazione. Docker: `docker exec CONTENITORE node --version`, perché `docker run` controlla l'immagine e non il container acceso.
+- Confronta con l'ultima versione della linea in https://nodejs.org/dist/index.json, non con un numero letto altrove. Poi guarda la fine del supporto in https://raw.githubusercontent.com/nodejs/Release/main/schedule.json e gli avvisi in https://nodejs.org/en/blog/vulnerability. Al 22/12/2026: 22.24.0, 24.24.0 e 26.15.1; la 18 e la 20 sono fuori supporto e hanno falle che resteranno aperte.
 - **Problema**: linea fuori supporto, oppure un avviso che riguarda quella versione. Se è solo vecchia di poco, va in «presto». `npx is-my-node-vulnerable` può essere in ritardo: non basta.
 - **Correzione**: Vercel, linea supportata in `engines.node` e nuova pubblicazione; le funzioni già pubblicate con Node 20 restano online senza correzione. Docker: `FROM node:24-slim`, `docker build --pull`, nuova pubblicazione. Un firewall o un container non sostituiscono l'aggiornamento.
-- **Esempio**: Node2Shell (CVE-2026-111497), già sfruttata, è corretta da 22.23.4, 24.22.1 e 26.12.1. La 26.12.1 ha però un'altra falla critica, corretta nella 26.15.1: per questo si guarda sempre l'ultima versione, non il numero letto in un video.
 
 ### S18. Copie di sicurezza [blocca se ci sono già dati di clienti e nessuna copia]
 - **Deve essere vero**: esiste una copia recente, fuori dal servizio principale, e qualcuno ha provato a ripristinarla.
