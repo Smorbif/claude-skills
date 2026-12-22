@@ -84,6 +84,8 @@ Scegli il verdetto così:
 - **Si può pubblicare dopo aver sistemato N cose**: ci sono problemi che bloccano, ma ciascuno ha una correzione chiara. Conta tra le N cose anche una verifica indispensabile che non hai potuto fare, come le regole del database.
 - **Si può pubblicare**: nessun problema che blocca e nessuna verifica indispensabile mancante.
 
+Per un'app da telefono aggiungi al verdetto che le regole di App Store e Google Play non sono state controllate, tranne la cancellazione dell'account.
+
 Se l'utente ha dato una data, di' in una frase se è realistica. Quando chiunque può leggere dati altrui o avere gratis ciò che si paga, scrivi nella prima riga che oggi non si pubblica e da quali tre punti cominciare.
 
 Blocca il lancio solo ciò che può causare un danno serio dal primo giorno: dati esposti, soldi persi, una regola di legge che vale già da subito e manca del tutto. Il resto va in «da sistemare presto». Dubbi di stile e migliorie facoltative restano fuori.
@@ -138,6 +140,7 @@ Elenca solo ciò che riguarda il progetto e di' dove si fa:
 - Tetti di spesa presso ogni fornitore (C1).
 - Contratti sui dati con i fornitori ed elenco interno dei trattamenti (L8).
 - Chi riceve gli avvisi se qualcosa si rompe, e su quale indirizzo.
+- Le regole dei negozi, per un'app da telefono. Per esempio, con un account Google Play personale creato dopo il 13/11/2023 serve prima una prova chiusa con almeno 12 persone per 14 giorni di fila (verificato il 22/12/2026): https://support.google.com/googleplay/android-developer/answer/14151465?hl=it
 
 ## 9. Altre skill da usare
 

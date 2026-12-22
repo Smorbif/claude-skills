@@ -131,7 +131,7 @@ Con le vecchie chiavi Supabase: spegnere `service_role` spegne anche `anon`, qui
 
 ### S10. Password, sessioni e recupero accesso [blocca se le password sono in chiaro]
 - **Deve essere vero**: le password le gestisce un servizio come Supabase Auth, oppure sono salvate con Argon2id o bcrypt. Il link di recupero vale una volta sola, al massimo un'ora, e il messaggio è uguale anche se l'email non esiste.
-- **Verifica**: cerca `resetPasswordForEmail` o la pagina di recupero: se si entra con la password e manca, va in «presto», perché chi la perde resta fuori e non può disdire né cancellarsi. Poi cerca colonne `password` nelle migrazioni e `md5|sha1|sha256|createHash` vicino alle password. In Supabase guarda lunghezza minima, scadenza dei link email (3600 secondi o meno) e indirizzi di ritorno, scritti per esteso. Cerca token propri salvati in `localStorage` o, nelle app, in `AsyncStorage`: lì va usato SecureStore.
+- **Verifica**: cerca `resetPasswordForEmail` o la pagina di recupero: se si entra con la password e manca, va in «presto», perché chi la perde resta fuori e non può disdire né cancellarsi. Poi cerca colonne `password` nelle migrazioni e `md5|sha1|sha256|createHash` vicino alle password. In Supabase guarda lunghezza minima, scadenza dei link email (3600 secondi o meno) e indirizzi di ritorno, scritti per esteso. Cerca token propri salvati in `localStorage` o, nelle app, in `AsyncStorage`: lì va usato SecureStore. Se l'app crea da sé i cookie di accesso, devono avere `Secure`, `HttpOnly`, `SameSite` e una scadenza.
 - **Salta se**: nessun account.
 - **Falso allarme**: Supabase tiene di serie la sessione nel browser e usa cookie leggibili dal codice della pagina. È una scelta nota: spiegala, non segnarla come errore. Rende però più importanti S8 e S14.
 - **Fonte**: https://supabase.com/docs/guides/security/production-checklist e https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
@@ -185,6 +185,7 @@ Con le vecchie chiavi Supabase: spegnere `service_role` spegne anche `anon`, qui
 - Se `npm ls` risponde «(empty)» e in `package.json` il pacchetto c'è, il controllo non è riuscito.
 - Poi `npm audit --omit=dev --package-lock-only`, che manda al registro npm l'elenco dei pacchetti. Zero falle non basta: per Next.js 16.5.1 rispondeva «0» con cinque falle gravi già pubblicate.
 - Il lockfile deve essere in Git. Per i pacchetti che non riconosci guarda su npmjs.com nome esatto, autore e data: l'AI a volte inventa nomi, e qualcuno può registrarli con codice dannoso.
+- Segnala in «presto» i pacchetti che nessun file usa: `npx knip --dependencies` li elenca, ma scarica un programma, quindi chiedi prima. Non toglierli in automatico: possono servire alla configurazione.
 - Non usare `npm audit fix --force`: può cambiare versione principale e rompere l'app.
 
 **Node.js sul server**

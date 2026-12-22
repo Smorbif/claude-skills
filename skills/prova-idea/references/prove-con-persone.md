@@ -25,7 +25,7 @@ Prima di registrare o conservare dati, chiedi il permesso.
 
 ## Pagina con il prezzo
 
-Serve a capire se l'offerta interessa a quel prezzo. La pagina dice per chi è, che cosa risolve, quanto costa in tutto, e che il prodotto non esiste ancora. Il pulsante porta a un modulo, non a un pagamento.
+Serve a capire se l'offerta interessa a quel prezzo. La pagina dice per chi è, che cosa risolve, quanto costa in tutto, e che il prodotto non esiste ancora. Il pulsante porta a un modulo, non a un pagamento. Se non hai ancora un pubblico, pubblica ogni giorno un consiglio utile e gratuito su quel problema, con il link alla pagina.
 
 Conta quante persone l'hanno vista e quante hanno lasciato l'email: 5 iscritti su 40 visite e 5 su 2.000 dicono cose diverse. Esempio di sì: almeno 10 richieste su 100 persone giuste arrivate alla pagina in due settimane.
 
