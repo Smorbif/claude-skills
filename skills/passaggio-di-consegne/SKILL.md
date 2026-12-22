@@ -22,7 +22,7 @@ Nelle sessioni lunghe restano in memoria errori e strade abbandonate, e il lavor
 4. **Mettilo al sicuro.** In una sessione cloud i file spariscono con la macchina: salva nel repository, con commit e push e secondo le regole del progetto, il riassunto e, in un commit a parte, anche il lavoro a metà. Se non puoi, incolla il riassunto in chat e di' che cosa andrà perso.
 5. **Di' all'utente che cosa non torna e come ripartire.** Se il controllo ha smentito qualcosa detto in chat, comincia da lì. Poi spiega solo il suo caso:
    - **Su claude.ai/code**, da qualunque computer: sessione nuova sullo stesso ramo e «leggi HANDOFF.md e continua». Non c'è niente da scaricare.
-   - **Con Claude Code installato su un altro computer**: lì deve esserci il progetto, la prima volta con `git clone INDIRIZZO`. Nella sua cartella: `git fetch`, `git switch RAMO`, poi Claude Code e la stessa frase. Se arriva dal cloud e vuole anche la chat, al posto della frase c'è `claude --teleport`.
+   - **Con Claude Code installato su un altro computer**: lì deve esserci il progetto, la prima volta con `git clone INDIRIZZO`. Nella sua cartella: `git fetch`, `git switch RAMO`, `git pull`, poi Claude Code e la stessa frase. Se arriva dal cloud e vuole anche la chat, al posto di tutto questo basta scrivere nel terminale, nella cartella del progetto, `claude --teleport`.
    - **Sullo stesso computer**: `/clear` e la stessa frase.
 
 Nel file non vanno password, chiavi, email o dati di clienti. Se il repository è pubblico, avvisa che lo leggeranno tutti prima di salvarlo.

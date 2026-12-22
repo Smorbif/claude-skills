@@ -13,17 +13,17 @@ Skill divise per utilizzo, ognuna con il comando e una descrizione breve. Vengon
 
 **Prima di usare un connettore che può scrivere** (Buffer, Gmail, Google Calendar, HubSpot, Meta Ads, UptimeRobot) l'utente mette il freno:
 - Apre il connettore da [Connectors](https://claude.ai/customize/connectors), scheda «Permissions», e mette su «Always ask» ogni strumento che pubblica, invia, attiva, modifica o cancella.
-- Se «Always ask» non c'è, mette su «Blocked» gli strumenti che non servono. Gli altri restano su «Needs approval», ma solo in modalità «Manual», che si sceglie nella casella del messaggio: in modalità «Auto» Claude può procedere senza chiedere.
+- Se «Always ask» non c'è, mette su «Blocked» gli strumenti che non servono. Gli altri restano su «Needs approval», ma solo in modalità «Manual», che si sceglie nella casella del messaggio su claude.ai e non c'è nelle sessioni cloud di Claude Code: in modalità «Auto» Claude può procedere senza chiedere.
 - Quando Claude chiede il permesso sceglie «Allow once»: «Always allow» toglie il freno.
 - In Google Calendar il freno serve anche per creare e cambiare eventi: gli invitati possono ricevere un'email.
-- Nelle sessioni di Claude Code non è confermato che questi freni valgano. Lì chiedi sempre un sì prima di inviare, programmare, pubblicare, modificare o cancellare.
+- Nelle sessioni di Claude Code non è confermato che questi freni valgano. Lì chiedi sempre un sì prima di inviare, programmare, pubblicare, attivare, modificare o cancellare, e prima di creare eventi.
 
 **Attività pianificate**, cioè lavori che partono da soli, per esempio ogni mattina. Serve un piano Claude a pagamento.
 - Le crea l'utente su [claude.ai](https://claude.ai/scheduled-task): «New task», «Set up manually», modalità «Manual». Se la fa creare a Claude parte in «Auto»: va aperta e messa su «Manual».
 - Poi la lancia una volta a mano. Per gli strumenti che leggono sceglie «Allow for all scheduled runs», altrimenti l'attività si ferma ad aspettare un sì.
 - Non crearle da Claude Code: lì partono in automatico, con tutti i connettori accesi, e possono usare anche gli strumenti che scrivono.
 
-**«In cloud va permesso»**: con la rete di partenza, «Limited», una sessione cloud non apre quel sito. L'utente lo aggiunge dal menu «⋯» accanto al titolo della sessione: «Edit environment», «Network access», un sito per riga in «Allowed domains», «Save changes». Se hai uno strumento per modificare l'ambiente, proponi tu il cambio e l'utente lo approva. Con la rete «Full» non serve.
+**«In cloud va permesso»**: con la rete di partenza, «Limited», una sessione cloud non apre quel sito. L'utente lo aggiunge dal menu «⋯» accanto al titolo della sessione: «Edit environment», «Network access», un sito per riga in «Allowed domains», «Save changes». Se hai uno strumento per modificare l'ambiente, proponi tu il cambio e l'utente lo approva; gli indirizzi con l'asterisco li aggiunge lui dal menu. Con la rete «Full» non serve.
 
 ## Video
 
@@ -39,7 +39,7 @@ Skill divise per utilizzo, ognuna con il comando e una descrizione breve. Vengon
 **Claude Motion**, nei piani Claude Team ed Enterprise, anima testi e grafica. L'utente preferisce altri strumenti: usalo solo se lo chiede.
 
 **Per usare `/watch-video:watch-video`**
-- Nelle sessioni cloud installa prima: `pip install yt-dlp faster-whisper Pillow imagehash 'av<17'`. Con la versione più recente di `av` la trascrizione si interrompe. In cloud vanno permessi `huggingface.co` e `*.hf.co`, da cui si scarica il modello che trascrive, e il sito del video.
+- Nelle sessioni cloud installa prima: `pip install yt-dlp faster-whisper Pillow imagehash 'av<17'`. Con la versione più recente di `av` la trascrizione si interrompe. In cloud vanno permessi `huggingface.co` e `*.hf.co`, da cui si scarica il modello che trascrive, più il sito del video e quello da cui arriva il file: per Instagram `www.instagram.com` e `*.cdninstagram.com`.
 - Se il video è in italiano aggiungi `--lang it --whisper local`. Altrimenti lo trascrive come se fosse in inglese, senza segnalare errori.
 - Se il sito rifiuta il download, come succede spesso con YouTube, chiedi il file del video.
 
@@ -57,7 +57,7 @@ Skill divise per utilizzo, ognuna con il comando e una descrizione breve. Vengon
 | Comando | Bio | Quando usarla | Origine | Requisiti |
 |---|---|---|---|---|
 | Connettore ElevenCreative | Crea voci in italiano da un testo, con ElevenLabs. Usa anche la tua voce, se prima la cloni sul loro sito. | Voce fuori campo per un lavoro importante | account | Piano Starter, 6 $ al mese: il gratuito vieta l'uso per lavoro. Consuma crediti, chiedi conferma. In cloud va permesso `elevenlabsusercontent.com` |
-| `pocket-tts generate` | Crea una voce italiana da un testo, gratis e senza scheda grafica. | Bozze e voci a costo zero | servizio | [Pocket TTS](https://github.com/kyutai-labs/pocket-tts), da installare con `pip install pocket-tts --extra-index-url https://download.pytorch.org/whl/cpu`: senza la seconda parte può scaricare circa 3 GB. Usa `--language italian`: una sola voce pronta, giovanni. Per lavoro evita le voci cosette e jean. In cloud vanno permessi `huggingface.co`, `*.hf.co`, `download.pytorch.org`, `download-r2.pytorch.org` |
+| `pocket-tts generate` | Crea una voce italiana da un testo, gratis e senza scheda grafica. | Bozze e voci a costo zero | servizio | [Pocket TTS](https://github.com/kyutai-labs/pocket-tts), da installare con `pip install pocket-tts --extra-index-url https://download.pytorch.org/whl/cpu`: senza la seconda parte può scaricare circa 3 GB. Usa `--language italian`: una sola voce italiana, giovanni. Per lavoro evita le voci cosette e jean. In cloud vanno permessi `huggingface.co`, `*.hf.co`, `download.pytorch.org`, `download-r2.pytorch.org` |
 | [Speechma](https://speechma.com/) | Legge un testo ad alta voce, anche in italiano, gratis e senza account. | Voce breve, quando non si vuole installare niente | servizio | 2.000 caratteri per volta. Va usato a mano: i termini vietano l'uso automatico. Niente dati riservati |
 | [Meta Sound Collection](https://www.facebook.com/sound/collection/) | Musica ed effetti sonori gratuiti di Meta, permessi anche per lavoro. | Sottofondo di Reel, storie e inserzioni | servizio | Accesso a Facebook, brani da scaricare a mano. Vale solo su Instagram e Facebook. Non caricare i brani in un repository |
 
@@ -95,8 +95,8 @@ Skill divise per utilizzo, ognuna con il comando e una descrizione breve. Vengon
 
 **Per usare Buffer**
 - Il piano gratuito ha 3 canali, 10 post in coda per canale e 1 Short al giorno su YouTube. Il profilo Instagram deve essere professionale.
-- Prima l'utente mette il freno, descritto in alto, a `create_post`, `edit_post` e `delete_post`. Poi salva sempre come bozza e programma solo dopo il sì. Se quegli strumenti sono su «Blocked» non si salva nemmeno la bozza: usa `create_idea`, che conserva l'idea e basta.
-- Una storia con link, musica, testo o adesivi di Instagram non esce da sola: Buffer avvisa sul telefono e l'utente la pubblica a mano. Se scritte e grafica sono già nell'immagine o nel video, può uscire da sola.
+- Prima l'utente mette il freno, descritto in alto, a `create_post`, `edit_post` e `delete_post`. Poi Claude salva sempre come bozza e programma solo dopo il sì. Se quegli strumenti sono su «Blocked» non si salva nemmeno la bozza: si può usare `create_idea`, che conserva l'idea e basta.
+- Una storia con link, musica, testo o adesivi di Instagram non esce da sola: Buffer avvisa sul telefono e l'utente la pubblica a mano. Serve la sua app con le notifiche attive, altrimenti non esce niente. Se scritte e grafica sono già nell'immagine o nel video, può uscire da sola.
 - Per caricare foto e video, massimo 100 MB a file, in cloud va permesso `uploads.buffer.com`. Chi ha collegato Buffer prima del 9 dicembre 2026 deve scollegarlo e ricollegarlo.
 
 ## Inserzioni
@@ -115,7 +115,7 @@ Skill divise per utilizzo, ognuna con il comando e una descrizione breve. Vengon
 | `/anthropic-skills:deep-research` | Ricerca approfondita sul web, con le fonti. | Mercato, concorrenti, confronti, regole | account | Nessun account. Avvia più copie di Claude insieme, quindi consuma di più |
 | `/marketing:competitive-brief` | Confronta i concorrenti: messaggi, punti forti, spazi liberi. | Capire come distinguersi | account | Nomi dei concorrenti |
 | `/design:user-research` | Prepara interviste e questionari per clienti veri. | Prima di costruire, per capire il problema | account | Nessuno |
-| `/small-business:lead-finder` | Trova aziende simili ai clienti migliori e le mette in ordine. | Cercare nuovi clienti tra le imprese | account | L'elenco dei clienti che hai già, anche in CSV. Trova solo imprese: per vendere a privati usa `/marketing:campaign-plan`. In Italia per mandare proposte serve prima il consenso, anche con le aziende |
+| `/small-business:lead-finder` | Trova aziende simili ai clienti migliori e le mette in ordine. | Cercare nuovi clienti tra le imprese | account | L'elenco dei clienti che hai già, se ne hai, anche in CSV. Trova solo imprese: per vendere a privati usa `/marketing:campaign-plan`. In Italia per mandare proposte serve prima il consenso, anche con le aziende |
 | `/founder-skill:founder-board`, `founder-consumer --quick`, `founder-cfo` e altre 8 | Consiglieri, clienti simulati, prezzi, margini, lancio e piano finale. | Piano completo, dopo `/prova-idea` | esterna | Marketplace `Jakeschincariol/founder-skill`, plugin `founder-skill@founder-skill`. In inglese, prezzi con il punto. I clienti sono simulati: conferma con persone vere. Senza `--quick`, `founder-consumer` avvia 100 sotto-agenti. Salva la cartella `founder/` solo in un repository privato |
 
 ## Siti e app: aspetto
@@ -165,7 +165,7 @@ Per vedere il risultato basta chiedere «apri il sito, fai le schermate su compu
 | `/small-business:inbox-manager` | Mette in ordine la posta e scrive le bozze di risposta. | Posta arretrata, email dei clienti | account | Gmail collegato, con il freno all'invio: le bozze le manda l'utente. Meglio su claude.ai: anche lì Claude può inviare, ma il freno funziona. In Claude Code non è confermato |
 | `/anthropic-skills:skill-creator` | Crea, corregge e prova una skill nuova. | Un lavoro che si ripete sempre uguale | account | Nessuno |
 
-**Per fare domande a tanti documenti**, da circa 80.000 parole in su, apri una sessione su un repository privato e incolla: «Crea un archivio di appunti. `raw/`: i documenti originali, da non modificare. `wiki/`: pagine corte per argomento, dove ogni frase indica il documento da cui viene. `wiki/index.md`: l'elenco delle pagine, una riga ciascuna. `wiki/log.md`: che cosa hai aggiunto e quando. Se due documenti si contraddicono scrivilo, senza scegliere da solo. Aggiungi al `CLAUDE.md`: per le domande su questi temi leggi prima `wiki/index.md`. Comincia da questi documenti: …». Con meno testo basta descrivere i file nel `CLAUDE.md`. È il metodo del video 57.
+**Per fare domande a tanti documenti**, da circa 80.000 parole in su, l'utente li carica in un repository privato, apre lì una sessione e incolla: «Crea un archivio di appunti. `raw/`: i documenti originali, da non modificare. `wiki/`: pagine corte per argomento, dove ogni frase indica il documento da cui viene. `wiki/index.md`: l'elenco delle pagine, una riga ciascuna. `wiki/log.md`: che cosa hai aggiunto e quando. Se due documenti si contraddicono scrivilo, senza scegliere da solo. Aggiungi al `CLAUDE.md`: per le domande su questi temi leggi prima `wiki/index.md`. Comincia da questi documenti: …». Con meno testo basta descrivere i file nel `CLAUDE.md`. È il metodo del video 57.
 
 ## Skill ricavate dai video
 
