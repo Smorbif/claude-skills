@@ -17,11 +17,11 @@ Chi legge, che cosa deve fare dopo aver letto, limiti di lunghezza e tono, fatti
 - **Dal problema**: parte da ciò che chi legge ha già vissuto.
 - **Sorpresa**: comincia da un dettaglio inatteso, ma vero.
 
-Se due versioni si distinguono solo per qualche parola, riscrivine una. Usa soltanto fatti forniti o verificati: niente numeri, clienti, premi o urgenze inventati.
+Se due versioni si distinguono solo per qualche parola, riscrivine una. Usa soltanto fatti forniti o verificati: niente numeri, clienti, premi o urgenze inventati. Se i fatti non bastano per tre strade non riempire i buchi: in fondo alla consegna chiedi un dettaglio vero in più.
 
 ## 3. Il giudice
 
-Per ognuna scrivi il difetto più grave e un voto da 1 a 10 su quattro cose: si capisce subito, fa venire voglia di continuare, non promette niente di falso, sembra scritta da una persona. Non premiare la più lunga né quella con le parole più belle: chi scorre il telefono legge mezza riga.
+Per ognuna scrivi il difetto più grave e un voto da 1 a 10 su cinque cose: si capisce subito, fa venire voglia di continuare, spinge verso lo scopo, non promette niente di falso, sembra scritta da una persona. Non premiare la più lunga né quella con le parole più belle: chi scorre il telefono legge mezza riga.
 
 Se il testo costa soldi (un'inserzione, la pagina di vendita) e puoi avviare un sotto-agente, fai giudicare a lui le tre versioni in ordine sparso, senza dirgli come sono nate: chi ha scritto un testo tende a difenderlo.
 
@@ -30,7 +30,8 @@ Se il testo costa soldi (un'inserzione, la pagina di vendita) e puoi avviare un 
 1. La versione migliore, con il suo difetto già corretto, pronta da copiare.
 2. Una riga sul perché ha vinto.
 3. Le altre due, ognuna con il suo difetto in mezza riga.
+4. Se può pubblicare due versioni, la proposta di confrontarle, con il numero da guardare. Per un Reel: quante persone restano dopo i primi secondi.
 
-I voti servono a scegliere, non vanno mostrati se non li chiede. Il giudice resta un modello: per Reel e inserzioni decidono i numeri veri, quindi se può pubblicare due versioni proponi di confrontarle.
+I voti servono a scegliere, non vanno mostrati se non li chiede. Il giudice resta un modello: per Reel e inserzioni decidono i numeri veri.
 
 Per un post completo usa `/marketing:draft-content`; per varianti di un'inserzione già attiva `/small-business:ad-manager`.

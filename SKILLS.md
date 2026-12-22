@@ -84,7 +84,7 @@ Skill divise per utilizzo, ognuna con il comando e una descrizione breve. Vengon
 |---|---|---|---|---|
 | `/small-business:ad-manager` | Legge i risultati delle inserzioni, spiega i numeri, propone modifiche e tre testi alternativi. | Prima scelta per capire se le inserzioni rendono | account | File CSV esportato dalla piattaforma. Può anche applicare modifiche: chiedi conferma |
 | Connettore Meta Ads | Legge spesa e risultati di Facebook e Instagram senza esportare file. È quello ufficiale di Meta. | Inserzioni attive su Meta | account | Connettore personalizzato `https://mcp.facebook.com/ads`. Prima blocca tutti gli strumenti che creano, modificano o cancellano |
-| `/paid-ads:ads` | Controlla inserzioni su Google, Meta e altre 10 piattaforme: sprechi, margini, testi, concorrenti. | Quando `/small-business:ad-manager` non basta | esterna | Marketplace `AgriciDaniel/claude-ads`, plugin `paid-ads`. File CSV. In inglese, porta 34 skill: accendila solo quando serve |
+| `/paid-ads:ads` | Controlla inserzioni su Google, Meta e altre 10 piattaforme: sprechi, margini, testi, concorrenti. | Quando `/small-business:ad-manager` non basta | esterna | Marketplace `AgriciDaniel/claude-ads`, plugin `paid-ads@ai-marketing-hub-claude-ads`. File CSV. In inglese, porta 34 skill: accendila solo quando serve |
 
 ## Idee e clienti
 
